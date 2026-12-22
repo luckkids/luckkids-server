@@ -54,7 +54,7 @@ public class PopupControllerDocsTest extends RestDocsSupport {
                 .label("개운법 테스트 OPEN!")
                 .title("내 운이 트이는 방법은?")
                 .description("운이 트이는, 나만의 개운법(開運法)을\n지금 확인해보세요!")
-                .imageUrl("https://api-luckkids.kro.kr/api/v1/images/popup-test-sun.png")
+                .imageUrl("https://api.luckkids.co.kr/api/v1/images/popup-test-sun.png")
                 .buttons(List.of(button1, button2))
                 .build();
 
