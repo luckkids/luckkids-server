@@ -19,6 +19,14 @@ jobs:
           submodules: true
           token: ${{ secrets.GIT_TOKEN }}
 
+      - name: 🔒 설정 폴더가 서브모듈 링크인지 확인
+        run: |
+          MODE=$(git ls-tree HEAD luckkids-server-submodule-config | cut -d' ' -f1)
+          if [ "$MODE" != "160000" ]; then
+            echo "::error::luckkids-server-submodule-config는 서브모듈 링크여야 합니다. 일반 파일로 커밋하면 설정 내용이 공개됩니다."
+            exit 1
+          fi
+
       - name: 🍀 JDK 17 세팅
         uses: actions/setup-java@v3
         with:
